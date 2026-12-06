@@ -1,0 +1,855 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEVA DANIŞAN | Müşteri & Boya Takip Sistemi</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg: #0f1115;
+            --card: #181b22;
+            --card-hover: #1f232c;
+            --border: #2a2f3a;
+            --primary: #d4af37;
+            --primary-dark: #b59224;
+            --text: #f3f4f6;
+            --text-muted: #9ca3af;
+            --whatsapp: #25D366;
+            --whatsapp-dark: #1ebe57;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1150px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 20px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border);
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 44px;
+            height: 44px;
+            background: linear-gradient(135deg, var(--primary), #8c6d13);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            color: #000;
+            font-size: 20px;
+        }
+
+        .brand h1 {
+            font-size: 22px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            color: var(--primary);
+        }
+
+        .brand p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .stats {
+            display: flex;
+            gap: 12px;
+        }
+
+        .stat-box {
+            background: var(--card);
+            border: 1px solid var(--border);
+            padding: 10px 16px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-box span {
+            display: block;
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .stat-box strong {
+            font-size: 18px;
+            color: var(--primary);
+        }
+
+        .stat-box.alert strong {
+            color: var(--whatsapp);
+        }
+
+        /* Hatırlatma Paneli */
+        .reminder-section {
+            background: linear-gradient(145deg, rgba(37, 211, 102, 0.12), rgba(24, 27, 34, 0.95));
+            border: 1px solid rgba(37, 211, 102, 0.35);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 25px;
+        }
+
+        .reminder-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .reminder-header h2 {
+            font-size: 17px;
+            color: var(--whatsapp);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .reminder-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 14px;
+        }
+
+        .reminder-card {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .reminder-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+        }
+
+        .badge-due {
+            background: rgba(245, 158, 11, 0.15);
+            color: var(--warning);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 4px 8px;
+            border-radius: 6px;
+        }
+
+        .reminder-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        /* Ana Düzen */
+        .main-grid {
+            display: grid;
+            grid-template-columns: 380px 1fr;
+            gap: 24px;
+            align-items: start;
+        }
+
+        @media (max-width: 900px) {
+            .main-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .panel {
+            background: var(--card);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 22px;
+        }
+
+        .panel-title {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 18px;
+            color: var(--primary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .form-group {
+            margin-bottom: 14px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        label {
+            display: block;
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        input, select, textarea {
+            width: 100%;
+            background: #111318;
+            border: 1px solid var(--border);
+            color: var(--text);
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+        }
+
+        .dye-list-container {
+            background: #111318;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .dye-row {
+            display: grid;
+            grid-template-columns: 1.3fr 1fr 0.8fr 32px;
+            gap: 6px;
+            margin-bottom: 8px;
+            align-items: center;
+        }
+
+        .dye-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 10px;
+            padding: 10px 14px;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #000;
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+        }
+
+        .btn-secondary {
+            background: #232732;
+            color: var(--text);
+            font-size: 12px;
+            padding: 7px 12px;
+            width: 100%;
+            margin-top: 6px;
+        }
+
+        .btn-secondary:hover {
+            background: #2d3240;
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp);
+            color: #000;
+            flex: 1;
+            font-size: 12px;
+            padding: 8px 10px;
+        }
+
+        .btn-whatsapp:hover {
+            background: var(--whatsapp-dark);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 12px;
+            padding: 8px 10px;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text);
+            color: var(--text);
+        }
+
+        .btn-icon-del {
+            background: rgba(239, 68, 68, 0.15);
+            color: var(--danger);
+            border: none;
+            border-radius: 8px;
+            height: 34px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        /* Arama ve Liste */
+        .search-bar {
+            margin-bottom: 16px;
+        }
+
+        .customer-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .customer-card {
+            background: #12141a;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            transition: border-color 0.2s;
+        }
+
+        .customer-card:hover {
+            border-color: #3c4352;
+        }
+
+        .c-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .c-name {
+            font-size: 16px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .c-phone {
+            font-size: 13px;
+            color: var(--primary);
+            margin-top: 2px;
+        }
+
+        .c-date-badge {
+            font-size: 12px;
+            background: #1d212b;
+            padding: 5px 10px;
+            border-radius: 8px;
+            color: var(--text-muted);
+            text-align: right;
+        }
+
+        .c-formula {
+            background: var(--card);
+            border-radius: 10px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .formula-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 8px;
+        }
+
+        .tag {
+            background: rgba(212, 175, 55, 0.14);
+            color: var(--primary);
+            border: 1px solid rgba(212, 175, 55, 0.3);
+            padding: 4px 9px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .tag.oxidant {
+            background: rgba(59, 130, 246, 0.14);
+            color: #60a5fa;
+            border-color: rgba(59, 130, 246, 0.3);
+        }
+
+        .c-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 13px;
+        }
+
+        /* Mesaj Şablonu Ayar Modalı */
+        .template-box {
+            margin-top: 15px;
+            padding-top: 15px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <div class="brand">
+            <div class="brand-logo">DD</div>
+            <div>
+                <h1>DEVA DANIŞAN</h1>
+                <p>Müşteri Boya Formülü & 1. Ay Otomatik Hatırlatma Sistemi</p>
+            </div>
+        </div>
+        <div class="stats">
+            <div class="stat-box">
+                <span>Toplam Danışan</span>
+                <strong id="totalCount">0</strong>
+            </div>
+            <div class="stat-box alert">
+                <span>Hatırlatma Bekleyen</span>
+                <strong id="dueCount">0</strong>
+            </div>
+        </div>
+    </header>
+
+    <!-- 1. Ayın Dolmasına 3 Gün Kala Otomatik Hatırlatma Alanı -->
+    <section class="reminder-section" id="reminderSection">
+        <div class="reminder-header">
+            <h2>📲 1. Ayı Dolmak Üzere Olan Danışanlar (Son 3 Gün)</h2>
+            <span style="font-size: 12px; color: var(--text-muted);">İşlem tarihinden 27+ gün geçenler otomatik listelenir</span>
+        </div>
+        <div class="reminder-grid" id="reminderList">
+            <div class="empty-state">Şu an 1. ayı dolmak üzere olan danışan bulunmuyor.</div>
+        </div>
+    </section>
+
+    <div class="main-grid">
+        <!-- Sol Panel: Yeni Müşteri & Boya Formülü Kaydı -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>Yeni Danışan & Formül Ekle</span>
+            </div>
+            <form id="customerForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Müşteri Adı *</label>
+                        <input type="text" id="firstName" placeholder="Örn: Ayşe" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Soyadı *</label>
+                        <input type="text" id="lastName" placeholder="Örn: Yılmaz" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Telefon (WhatsApp) *</label>
+                        <input type="tel" id="phone" placeholder="05XX XXX XX XX" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Geliş / İşlem Tarihi *</label>
+                        <input type="date" id="visitDate" required>
+                    </div>
+                </div>
+
+                <label>Kullanılan Boyalar (Marka / Numara / Gram) *</label>
+                <div class="dye-list-container">
+                    <div id="dyeInputs">
+                        <div class="dye-row">
+                            <input type="text" class="dye-brand" placeholder="Marka (Örn: Wella)" required>
+                            <input type="text" class="dye-code" placeholder="No (Örn: 7.1)" required>
+                            <input type="number" class="dye-gram" placeholder="Gr (60)" required>
+                            <button type="button" class="btn-icon-del" onclick="removeDyeRow(this)" title="Sil">×</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary" onclick="addDyeRow()">+ Karışıma Başka Boya Ekle</button>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Oksidan Volümü *</label>
+                        <select id="oxidantVol" required>
+                            <option value="10 Vol (%3)">10 Vol (%3)</option>
+                            <option value="20 Vol (%6)" selected>20 Vol (%6)</option>
+                            <option value="30 Vol (%9)">30 Vol (%9)</option>
+                            <option value="40 Vol (%12)">40 Vol (%12)</option>
+                            <option value="Oksidansız / Cila">Oksidansız / Cila</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Oksidan Gramajı (gr) *</label>
+                        <input type="number" id="oxidantGram" placeholder="Örn: 90" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Ek Not (Dip / Uç / Bekleme Süresi)</label>
+                    <input type="text" id="notes" placeholder="Örn: Dip 35 dk bekletildi, uçlara cila atıldı">
+                </div>
+
+                <button type="submit" class="btn btn-primary" id="submitBtn">Danışanı Sisteme Kaydet</button>
+            </form>
+
+            <!-- WhatsApp Samimi Mesaj Şablonu -->
+            <div class="template-box">
+                <label>WhatsApp Otomatik Mesaj Şablonu ({isim} otomatik değişir)</label>
+                <textarea id="waTemplate" rows="3">Merhaba {isim} Hanım 🌸 Saç boyanızın üzerinden neredeyse 1 ay geçti! Renginizin parlaklığını korumak ve dip bakımınızı tazelemek için salonumuza bekleriz. Müsait olduğunuz bir gün için randevu oluşturalım mı? ✨</textarea>
+            </div>
+        </div>
+
+        <!-- Sağ Panel: Kayıtlı Danışanlar Arşivi -->
+        <div class="panel">
+            <div class="panel-title">
+                <span>Kayıtlı Danışanlar & Boya Geçmişi</span>
+            </div>
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="İsim, soyisim, telefon veya boya numarası ara...">
+            </div>
+            <div class="customer-list" id="customerList">
+                <div class="empty-state">Veriler buluttan yükleniyor...</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Firebase Modüler SDK -->
+<script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { 
+        getFirestore, collection, addDoc, onSnapshot, doc, updateDoc, deleteDoc, query, orderBy, serverTimestamp 
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+        apiKey: "AIzaSyAzZ7gQ2TR_i7B_f6bje6HgO2SJVtZc3eo",
+        authDomain: "boyaa-4bb48.firebaseapp.com",
+        projectId: "boyaa-4bb48",
+        storageBucket: "boyaa-4bb48.firebasestorage.app",
+        messagingSenderId: "1060822845961",
+        appId: "1:1060822845961:web:fe65fcab4f5e55ab1446d8"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const colRef = collection(db, "deva_danisan_kayitlar");
+
+    let allCustomers = [];
+
+    // Bugünün tarihini varsayılan yap
+    document.getElementById("visitDate").valueAsDate = new Date();
+
+    // Kayıtlı mesaj şablonunu tarayıcıdan yükle
+    const savedTemplate = localStorage.getItem("deva_wa_template");
+    if (savedTemplate) {
+        document.getElementById("waTemplate").value = savedTemplate;
+    }
+    document.getElementById("waTemplate").addEventListener("input", (e) => {
+        localStorage.setItem("deva_wa_template", e.target.value);
+    });
+
+    // Boya satırı ekleme/silme
+    window.addDyeRow = function() {
+        const container = document.getElementById("dyeInputs");
+        const row = document.createElement("div");
+        row.className = "dye-row";
+        row.innerHTML = `
+            <input type="text" class="dye-brand" placeholder="Marka" required>
+            <input type="text" class="dye-code" placeholder="Boya No" required>
+            <input type="number" class="dye-gram" placeholder="Gr" required>
+            <button type="button" class="btn-icon-del" onclick="removeDyeRow(this)" title="Sil">×</button>
+        `;
+        container.appendChild(row);
+    };
+
+    window.removeDyeRow = function(btn) {
+        const rows = document.querySelectorAll(".dye-row");
+        if (rows.length > 1) {
+            btn.parentElement.remove();
+        }
+    };
+
+    // Telefon numarasını WhatsApp formatına (905xxxxxxxxx) çevir
+    function formatPhoneForWA(rawPhone) {
+        let digits = rawPhone.replace(/\D/g, "");
+        if (digits.startsWith("0")) {
+            digits = "9" + digits;
+        } else if (digits.length === 10 && digits.startsWith("5")) {
+            digits = "90" + digits;
+        }
+        return digits;
+    }
+
+    // Tarih farkı hesaplama (Gün cinsinden)
+    function getDaysPassed(visitDateStr) {
+        const visit = new Date(visitDateStr + "T00:00:00");
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        const diffTime = today - visit;
+        return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+    }
+
+    // Tarihi Türkçe okunur yap
+    function formatDateTR(dateStr) {
+        if (!dateStr) return "-";
+        const [y, m, d] = dateStr.split("-");
+        return `${d}.${m}.${y}`;
+    }
+
+    // Yeni Danışan Kaydet
+    document.getElementById("customerForm").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        const btn = document.getElementById("submitBtn");
+        btn.disabled = true;
+        btn.textContent = "Kaydediliyor...";
+
+        const dyes = [];
+        document.querySelectorAll(".dye-row").forEach(row => {
+            const brand = row.querySelector(".dye-brand").value.trim();
+            const code = row.querySelector(".dye-code").value.trim();
+            const gram = row.querySelector(".dye-gram").value.trim();
+            if (brand || code) {
+                dyes.push({ brand, code, gram });
+            }
+        });
+
+        const data = {
+            firstName: document.getElementById("firstName").value.trim(),
+            lastName: document.getElementById("lastName").value.trim(),
+            phone: document.getElementById("phone").value.trim(),
+            visitDate: document.getElementById("visitDate").value,
+            dyes: dyes,
+            oxidantVol: document.getElementById("oxidantVol").value,
+            oxidantGram: document.getElementById("oxidantGram").value.trim(),
+            notes: document.getElementById("notes").value.trim(),
+            reminderSent: false,
+            createdAt: serverTimestamp()
+        };
+
+        try {
+            await addDoc(colRef, data);
+            document.getElementById("customerForm").reset();
+            document.getElementById("visitDate").valueAsDate = new Date();
+            document.getElementById("dyeInputs").innerHTML = `
+                <div class="dye-row">
+                    <input type="text" class="dye-brand" placeholder="Marka (Örn: Wella)" required>
+                    <input type="text" class="dye-code" placeholder="No (Örn: 7.1)" required>
+                    <input type="number" class="dye-gram" placeholder="Gr (60)" required>
+                    <button type="button" class="btn-icon-del" onclick="removeDyeRow(this)" title="Sil">×</button>
+                </div>
+            `;
+        } catch (err) {
+            alert("Kayıt hatası: " + err.message);
+        } finally {
+            btn.disabled = false;
+            btn.textContent = "Danışanı Sisteme Kaydet";
+        }
+    });
+
+    // WhatsApp Mesajı Aç
+    window.sendWhatsApp = function(id) {
+        const customer = allCustomers.find(c => c.id === id);
+        if (!customer) return;
+
+        const cleanPhone = formatPhoneForWA(customer.phone);
+        const template = document.getElementById("waTemplate").value;
+        const personalizedMsg = template.replace(/\{isim\}/gi, customer.firstName);
+        const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(personalizedMsg)}`;
+        
+        window.open(waUrl, "_blank");
+    };
+
+    // Hatırlatma Gönderildi İşaretle
+    window.markReminderSent = async function(id) {
+        try {
+            await updateDoc(doc(db, "deva_danisan_kayitlar", id), {
+                reminderSent: true
+            });
+        } catch (err) {
+            alert("Güncelleme hatası: " + err.message);
+        }
+    };
+
+    // Müşteri Tekrar Geldi (Tarihi Bugüne Güncelle ve Hatırlatmayı Sıfırla)
+    window.renewVisitDate = async function(id, fullName) {
+        if (!confirm(`${fullName} için işlem tarihini BUGÜN olarak güncelleyip 1 aylık sayacı yeniden başlatmak istiyor musunuz?`)) return;
+        const todayStr = new Date().toISOString().split("T")[0];
+        try {
+            await updateDoc(doc(db, "deva_danisan_kayitlar", id), {
+                visitDate: todayStr,
+                reminderSent: false
+            });
+        } catch (err) {
+            alert("Güncelleme hatası: " + err.message);
+        }
+    };
+
+    // Kayıt Sil
+    window.deleteCustomer = async function(id, fullName) {
+        if (!confirm(`${fullName} kaydını kalıcı olarak silmek istediğinize emin misiniz?`)) return;
+        try {
+            await deleteDoc(doc(db, "deva_danisan_kayitlar", id));
+        } catch (err) {
+            alert("Silme hatası: " + err.message);
+        }
+    };
+
+    // Arayüzü Çiz
+    function renderUI() {
+        const searchTerm = document.getElementById("searchInput").value.toLowerCase().trim();
+        const reminderListEl = document.getElementById("reminderList");
+        const customerListEl = document.getElementById("customerList");
+
+        // 1. Ayın dolmasına 3 gün kala (27 gün ve üzeri geçmiş ve henüz mesaj atılmamış)
+        const dueCustomers = allCustomers.filter(c => {
+            const days = getDaysPassed(c.visitDate);
+            return days >= 27 && !c.reminderSent;
+        });
+
+        document.getElementById("totalCount").textContent = allCustomers.length;
+        document.getElementById("dueCount").textContent = dueCustomers.length;
+
+        if (dueCustomers.length === 0) {
+            reminderListEl.innerHTML = `<div class="empty-state" style="grid-column: 1/-1; padding: 12px;">Şu an 1. ayı dolmak üzere olan (27+ gün) bekleyen danışan yok.</div>`;
+        } else {
+            reminderListEl.innerHTML = dueCustomers.map(c => {
+                const days = getDaysPassed(c.visitDate);
+                const remaining = 30 - days;
+                const statusText = remaining > 0 ? `1. aya ${remaining} gün kaldı` : (remaining === 0 ? `Tam 1 ay doldu!` : `1 ayı ${Math.abs(remaining)} gün geçti`);
+                const dyeSummary = (c.dyes || []).map(d => `${d.brand} ${d.code}`).join(" + ");
+
+                return `
+                    <div class="reminder-card">
+                        <div class="reminder-card-top">
+                            <div>
+                                <div style="font-weight: 700; font-size: 15px;">${c.firstName} ${c.lastName}</div>
+                                <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${c.phone} • Geliş: ${formatDateTR(c.visitDate)}</div>
+                                <div style="font-size: 11px; color: var(--primary); margin-top: 4px;">Formül: ${dyeSummary}</div>
+                            </div>
+                            <span class="badge-due">${statusText}</span>
+                        </div>
+                        <div class="reminder-actions">
+                            <button class="btn btn-whatsapp" onclick="sendWhatsApp('${c.id}')">💬 WhatsApp Mesaj Gönder</button>
+                            <button class="btn btn-outline" onclick="markReminderSent('${c.id}')" title="Mesaj atıldı olarak işaretle">✓ Atıldı</button>
+                        </div>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        // Tüm Müşteriler Listesi (Arama Filtreli)
+        const filtered = allCustomers.filter(c => {
+            const fullStr = `${c.firstName} ${c.lastName} ${c.phone} ${(c.dyes || []).map(d => d.brand + " " + d.code).join(" ")}`.toLowerCase();
+            return fullStr.includes(searchTerm);
+        });
+
+        if (filtered.length === 0) {
+            customerListEl.innerHTML = `<div class="empty-state">Kayıtlı danışan bulunamadı.</div>`;
+            return;
+        }
+
+        customerListEl.innerHTML = filtered.map(c => {
+            const days = getDaysPassed(c.visitDate);
+            const dyeTags = (c.dyes || []).map(d => 
+                `<span class="tag">${d.brand} • No: ${d.code} (${d.gram} gr)</span>`
+            ).join("");
+
+            return `
+                <div class="customer-card">
+                    <div class="c-header">
+                        <div>
+                            <div class="c-name">${c.firstName} ${c.lastName}</div>
+                            <div class="c-phone">📞 ${c.phone}</div>
+                        </div>
+                        <div class="c-date-badge">
+                            <div>İşlem: <strong>${formatDateTR(c.visitDate)}</strong></div>
+                            <div style="font-size: 11px; color: ${days >= 27 ? 'var(--warning)' : 'var(--text-muted)'};">
+                                ${days === 0 ? 'Bugün geldi' : days + ' gün önce'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="c-formula">
+                        <div class="formula-tags">
+                            ${dyeTags}
+                            <span class="tag oxidant">Oksidan: ${c.oxidantVol} (${c.oxidantGram} gr)</span>
+                        </div>
+                        ${c.notes ? `<div style="font-size: 12px; color: var(--text-muted);">📝 Not: ${c.notes}</div>` : ''}
+                    </div>
+
+                    <div class="c-footer">
+                        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                            <button class="btn btn-whatsapp" style="flex: unset;" onclick="sendWhatsApp('${c.id}')">💬 WhatsApp'tan Yaz</button>
+                            <button class="btn btn-outline" onclick="renewVisitDate('${c.id}', '${c.firstName} ${c.lastName}')">🔄 Bugün Tekrar Geldi</button>
+                        </div>
+                        <button class="btn btn-outline" style="color: var(--danger); border-color: rgba(239,68,68,0.3);" onclick="deleteCustomer('${c.id}', '${c.firstName} ${c.lastName}')">Sil</button>
+                    </div>
+                </div>
+            `;
+        }).join("");
+    }
+
+    document.getElementById("searchInput").addEventListener("input", renderUI);
+
+    // Firestore Canlı Dinleme
+    const q = query(colRef, orderBy("visitDate", "desc"));
+    onSnapshot(q, (snapshot) => {
+        allCustomers = snapshot.docs.map(doc => ({
+            id: doc.id,
+            ...doc.data()
+        }));
+        renderUI();
+    });
+</script>
+
+</body>
+</html>
