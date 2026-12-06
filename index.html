@@ -38,7 +38,7 @@
         }
 
         .container {
-            max-width: 1180px;
+            max-width: 1200px;
             margin: 0 auto;
         }
 
@@ -46,8 +46,8 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding-bottom: 20px;
-            margin-bottom: 22px;
+            padding-bottom: 18px;
+            margin-bottom: 20px;
             border-bottom: 1px solid var(--border);
             flex-wrap: wrap;
             gap: 15px;
@@ -84,34 +84,55 @@
             color: var(--text-muted);
         }
 
-        .stats {
-            display: flex;
+        /* Dönemsel Ziyaret İstatistikleri */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
             gap: 12px;
-            flex-wrap: wrap;
+            margin-bottom: 22px;
         }
 
         .stat-box {
             background: var(--card);
             border: 1px solid var(--border);
-            padding: 10px 16px;
-            border-radius: 12px;
-            text-align: center;
-            min-width: 110px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 4px;
         }
 
         .stat-box span {
-            display: block;
-            font-size: 11px;
+            font-size: 12px;
             color: var(--text-muted);
+            font-weight: 600;
         }
 
         .stat-box strong {
-            font-size: 18px;
+            font-size: 22px;
+            font-weight: 800;
             color: var(--primary);
         }
 
         .stat-box.today strong {
             color: #60a5fa;
+        }
+
+        .stat-box.week strong {
+            color: #a78bfa;
+        }
+
+        .stat-box.month strong {
+            color: var(--success);
+        }
+
+        .stat-box.year strong {
+            color: var(--warning);
+        }
+
+        .stat-box.alert {
+            border-color: rgba(37, 211, 102, 0.35);
         }
 
         .stat-box.alert strong {
@@ -204,6 +225,19 @@
             white-space: nowrap;
         }
 
+        .badge-visit-count {
+            display: inline-block;
+            background: rgba(16, 185, 129, 0.16);
+            color: var(--success);
+            border: 1px solid rgba(16, 185, 129, 0.35);
+            font-size: 11px;
+            font-weight: 700;
+            padding: 2px 8px;
+            border-radius: 6px;
+            margin-left: 6px;
+            vertical-align: middle;
+        }
+
         .card-actions-row {
             display: flex;
             gap: 8px;
@@ -213,7 +247,7 @@
         /* Ana Düzen */
         .main-grid {
             display: grid;
-            grid-template-columns: 390px 1fr;
+            grid-template-columns: 395px 1fr;
             gap: 24px;
             align-items: start;
         }
@@ -444,18 +478,22 @@
             font-size: 16px;
             font-weight: 700;
             color: #fff;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 4px;
         }
 
         .c-phone {
             font-size: 13px;
             color: var(--primary);
-            margin-top: 2px;
+            margin-top: 3px;
         }
 
         .c-date-badge {
             font-size: 12px;
             background: #1d212b;
-            padding: 5px 10px;
+            padding: 6px 10px;
             border-radius: 8px;
             color: var(--text-muted);
             text-align: right;
@@ -492,6 +530,14 @@
             border-color: rgba(59, 130, 246, 0.3);
         }
 
+        .visit-history-line {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-top: 6px;
+            padding-top: 6px;
+            border-top: 1px dashed var(--border);
+        }
+
         .c-footer {
             display: flex;
             justify-content: space-between;
@@ -522,24 +568,41 @@
             <div class="brand-logo">DD</div>
             <div>
                 <h1>DEVA DANIŞAN</h1>
-                <p>Müşteri Boya Formülü, Teşekkür Mesajı & 1. Ay Hatırlatma Sistemi</p>
+                <p>Müşteri Boya Formülü, Ziyaret Sayacı & Otomatik WhatsApp Sistemi</p>
             </div>
         </div>
-        <div class="stats">
-            <div class="stat-box">
-                <span>Toplam Danışan</span>
-                <strong id="totalCount">0</strong>
-            </div>
-            <div class="stat-box today">
-                <span>Bugün Gelen</span>
-                <strong id="todayCount">0</strong>
-            </div>
-            <div class="stat-box alert">
-                <span>1. Ay Hatırlatma</span>
-                <strong id="dueCount">0</strong>
-            </div>
+        <div style="font-size: 12px; color: var(--text-muted); text-align: right;">
+            <div>Kayıtlı Danışan: <strong style="color: var(--text);" id="uniqueClientCount">0</strong> Kişi</div>
         </div>
     </header>
+
+    <!-- Gün / Hafta / Ay / Yıl / Toplam Ziyaret İstatistikleri -->
+    <section class="stats-bar">
+        <div class="stat-box today">
+            <span>Bugün Gelen</span>
+            <strong id="todayCount">0</strong>
+        </div>
+        <div class="stat-box week">
+            <span>Bu Hafta Gelen</span>
+            <strong id="weekCount">0</strong>
+        </div>
+        <div class="stat-box month">
+            <span>Bu Ay Gelen</span>
+            <strong id="monthCount">0</strong>
+        </div>
+        <div class="stat-box year">
+            <span>Bu Yıl Gelen</span>
+            <strong id="yearCount">0</strong>
+        </div>
+        <div class="stat-box">
+            <span>Toplam Geliş</span>
+            <strong id="totalVisitCount">0</strong>
+        </div>
+        <div class="stat-box alert">
+            <span>1. Ay Hatırlatma</span>
+            <strong id="dueCount">0</strong>
+        </div>
+    </section>
 
     <!-- Bugün Gelenler: Teşekkür Mesajı Paneli -->
     <section class="today-section">
@@ -589,9 +652,14 @@
                         <input type="tel" id="phone" placeholder="05XX XXX XX XX" required>
                     </div>
                     <div class="form-group">
-                        <label>Geliş / İşlem Tarihi *</label>
+                        <label>Son Geliş Tarihi *</label>
                         <input type="date" id="visitDate" required>
                     </div>
+                </div>
+
+                <div class="form-group" id="visitCountGroup" style="display: none;">
+                    <label>Toplam Geliş Sayısı (Kaçıncı Gelişi)</label>
+                    <input type="number" id="visitCountInput" min="1" value="1">
                 </div>
 
                 <label>Kullanılan Boyalar (Marka / Numara / Gram) *</label>
@@ -729,6 +797,22 @@
         }
     };
 
+    // Müşterinin tüm geliş tarihlerini liste olarak getir (eski kayıtlarla uyumlu)
+    function getCustomerVisitDates(customer) {
+        if (Array.isArray(customer.visitHistory) && customer.visitHistory.length > 0) {
+            return customer.visitHistory;
+        }
+        return customer.visitDate ? [customer.visitDate] : [];
+    }
+
+    // Müşterinin toplam geliş sayısı
+    function getCustomerVisitCount(customer) {
+        if (typeof customer.visitCount === "number" && customer.visitCount >= 1) {
+            return customer.visitCount;
+        }
+        return getCustomerVisitDates(customer).length || 1;
+    }
+
     // Kişi kartını düzenleme moduna al
     window.startEditCustomer = function(id) {
         const customer = allCustomers.find(c => c.id === id);
@@ -739,6 +823,8 @@
         document.getElementById("lastName").value = customer.lastName || "";
         document.getElementById("phone").value = customer.phone || "";
         document.getElementById("visitDate").value = customer.visitDate || getTodayISO();
+        document.getElementById("visitCountInput").value = getCustomerVisitCount(customer);
+        document.getElementById("visitCountGroup").style.display = "block";
         document.getElementById("oxidantVol").value = customer.oxidantVol || "20 Vol (%6)";
         document.getElementById("oxidantGram").value = customer.oxidantGram || "";
         document.getElementById("notes").value = customer.notes || "";
@@ -763,6 +849,7 @@
         document.getElementById("editingId").value = "";
         document.getElementById("customerForm").reset();
         document.getElementById("visitDate").value = getTodayISO();
+        document.getElementById("visitCountGroup").style.display = "none";
         resetDyeRows();
 
         document.getElementById("formPanel").classList.remove("editing-mode");
@@ -796,6 +883,65 @@
         return `${d}.${m}.${y}`;
     }
 
+    // Dönemsel İstatistik Hesaplama (Bugün, Bu Hafta, Bu Ay, Bu Yıl, Toplam)
+    function calculatePeriodStats() {
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+
+        const todayISO = getTodayISO();
+        const currentYear = now.getFullYear();
+        const currentMonth = now.getMonth();
+
+        // Pazartesi başlangıçlı hafta başı
+        const dayOfWeek = now.getDay(); // 0 Pazar, 1 Pazartesi ...
+        const diffToMonday = dayOfWeek === 0 ? 6 : dayOfWeek - 1;
+        const startOfWeek = new Date(now);
+        startOfWeek.setDate(now.getDate() - diffToMonday);
+        startOfWeek.setHours(0, 0, 0, 0);
+
+        const endOfWeek = new Date(startOfWeek);
+        endOfWeek.setDate(startOfWeek.getDate() + 6);
+        endOfWeek.setHours(23, 59, 59, 999);
+
+        let todayVisits = 0;
+        let weekVisits = 0;
+        let monthVisits = 0;
+        let yearVisits = 0;
+        let totalVisits = 0;
+
+        allCustomers.forEach(c => {
+            const history = getCustomerVisitDates(c);
+            const count = getCustomerVisitCount(c);
+            totalVisits += count;
+
+            history.forEach(dateStr => {
+                if (!dateStr) return;
+                const d = new Date(dateStr + "T00:00:00");
+                if (isNaN(d.getTime())) return;
+
+                if (dateStr === todayISO) {
+                    todayVisits++;
+                }
+                if (d >= startOfWeek && d <= endOfWeek) {
+                    weekVisits++;
+                }
+                if (d.getFullYear() === currentYear && d.getMonth() === currentMonth) {
+                    monthVisits++;
+                }
+                if (d.getFullYear() === currentYear) {
+                    yearVisits++;
+                }
+            });
+        });
+
+        document.getElementById("uniqueClientCount").textContent = allCustomers.length;
+        document.getElementById("todayCount").textContent = todayVisits;
+        document.getElementById("weekCount").textContent = weekVisits;
+        document.getElementById("monthCount").textContent = monthVisits;
+        document.getElementById("yearCount").textContent = yearVisits;
+        document.getElementById("totalVisitCount").textContent = totalVisits;
+    }
+
     // Yeni Kayıt veya Güncelleme
     document.getElementById("customerForm").addEventListener("submit", async (e) => {
         e.preventDefault();
@@ -815,11 +961,13 @@
             }
         });
 
+        const visitDateVal = document.getElementById("visitDate").value;
+
         const payload = {
             firstName: document.getElementById("firstName").value.trim(),
             lastName: document.getElementById("lastName").value.trim(),
             phone: document.getElementById("phone").value.trim(),
-            visitDate: document.getElementById("visitDate").value,
+            visitDate: visitDateVal,
             dyes: dyes,
             oxidantVol: document.getElementById("oxidantVol").value,
             oxidantGram: document.getElementById("oxidantGram").value.trim(),
@@ -830,8 +978,21 @@
             if (editingId) {
                 const existing = allCustomers.find(c => c.id === editingId);
                 const dateChanged = existing && existing.visitDate !== payload.visitDate;
+                const manualCount = Math.max(1, parseInt(document.getElementById("visitCountInput").value, 10) || 1);
+
+                let updatedHistory = existing ? [...getCustomerVisitDates(existing)] : [visitDateVal];
+                if (dateChanged) {
+                    if (updatedHistory.length > 0) {
+                        updatedHistory[updatedHistory.length - 1] = visitDateVal;
+                    } else {
+                        updatedHistory = [visitDateVal];
+                    }
+                }
+
                 await updateDoc(doc(db, "deva_danisan_kayitlar", editingId), {
                     ...payload,
+                    visitCount: manualCount,
+                    visitHistory: updatedHistory,
                     ...(dateChanged ? { reminderSent: false } : {}),
                     updatedAt: serverTimestamp()
                 });
@@ -839,6 +1000,8 @@
             } else {
                 await addDoc(colRef, {
                     ...payload,
+                    visitCount: 1,
+                    visitHistory: [visitDateVal],
                     reminderSent: false,
                     createdAt: serverTimestamp()
                 });
@@ -886,11 +1049,24 @@
         }
     };
 
+    // Müşteri Tekrar Geldi: Tarihi bugüne günceller, geliş sayacını +1 artırır ve geçmişe ekler
     window.renewVisitDate = async function(id, fullName) {
-        if (!confirm(`${fullName} için işlem tarihini BUGÜN olarak güncelleyip 1 aylık sayacı yeniden başlatmak istiyor musunuz?`)) return;
+        const customer = allCustomers.find(c => c.id === id);
+        if (!customer) return;
+
+        const currentCount = getCustomerVisitCount(customer);
+        const nextCount = currentCount + 1;
+
+        if (!confirm(`${fullName} için BUGÜN tarihli ${nextCount}. gelişini kaydetmek ve 1 aylık sayacı yeniden başlatmak istiyor musunuz?`)) return;
+
+        const todayISO = getTodayISO();
+        const history = [...getCustomerVisitDates(customer), todayISO];
+
         try {
             await updateDoc(doc(db, "deva_danisan_kayitlar", id), {
-                visitDate: getTodayISO(),
+                visitDate: todayISO,
+                visitCount: nextCount,
+                visitHistory: history,
                 reminderSent: false
             });
         } catch (err) {
@@ -911,6 +1087,8 @@
     };
 
     function renderUI() {
+        calculatePeriodStats();
+
         const searchTerm = document.getElementById("searchInput").value.toLowerCase().trim();
         const todayListEl = document.getElementById("todayList");
         const reminderListEl = document.getElementById("reminderList");
@@ -922,8 +1100,6 @@
             return days >= 27 && !c.reminderSent;
         });
 
-        document.getElementById("totalCount").textContent = allCustomers.length;
-        document.getElementById("todayCount").textContent = todayCustomers.length;
         document.getElementById("dueCount").textContent = dueCustomers.length;
 
         // Bugün Gelenler Listesi
@@ -932,11 +1108,15 @@
         } else {
             todayListEl.innerHTML = todayCustomers.map(c => {
                 const dyeSummary = (c.dyes || []).map(d => `${d.brand} ${d.code} (${d.gram}g)`).join(" + ");
+                const vCount = getCustomerVisitCount(c);
                 return `
                     <div class="mini-card">
                         <div class="mini-card-top">
                             <div>
-                                <div style="font-weight: 700; font-size: 15px;">${c.firstName} ${c.lastName}</div>
+                                <div style="font-weight: 700; font-size: 15px;">
+                                    ${c.firstName} ${c.lastName}
+                                    <span class="badge-visit-count">${vCount}. Gelişi</span>
+                                </div>
                                 <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${c.phone}</div>
                                 <div style="font-size: 11px; color: #60a5fa; margin-top: 4px;">Formül: ${dyeSummary}</div>
                             </div>
@@ -960,12 +1140,16 @@
                 const remaining = 30 - days;
                 const statusText = remaining > 0 ? `1. aya ${remaining} gün kaldı` : (remaining === 0 ? `Tam 1 ay doldu!` : `1 ayı ${Math.abs(remaining)} gün geçti`);
                 const dyeSummary = (c.dyes || []).map(d => `${d.brand} ${d.code}`).join(" + ");
+                const vCount = getCustomerVisitCount(c);
 
                 return `
                     <div class="mini-card">
                         <div class="mini-card-top">
                             <div>
-                                <div style="font-weight: 700; font-size: 15px;">${c.firstName} ${c.lastName}</div>
+                                <div style="font-weight: 700; font-size: 15px;">
+                                    ${c.firstName} ${c.lastName}
+                                    <span class="badge-visit-count">${vCount}. Gelişi</span>
+                                </div>
                                 <div style="font-size: 12px; color: var(--text-muted); margin-top: 2px;">${c.phone} • Geliş: ${formatDateTR(c.visitDate)}</div>
                                 <div style="font-size: 11px; color: var(--primary); margin-top: 4px;">Formül: ${dyeSummary}</div>
                             </div>
@@ -993,6 +1177,10 @@
 
         customerListEl.innerHTML = filtered.map(c => {
             const days = getDaysPassed(c.visitDate);
+            const vCount = getCustomerVisitCount(c);
+            const historyDates = getCustomerVisitDates(c);
+            const formattedHistory = historyDates.map(d => formatDateTR(d)).join(" • ");
+
             const dyeTags = (c.dyes || []).map(d => 
                 `<span class="tag">${d.brand} • No: ${d.code} (${d.gram} gr)</span>`
             ).join("");
@@ -1005,11 +1193,14 @@
                 <div class="customer-card">
                     <div class="c-header">
                         <div>
-                            <div class="c-name">${c.firstName} ${c.lastName}</div>
+                            <div class="c-name">
+                                ${c.firstName} ${c.lastName}
+                                <span class="badge-visit-count">🔄 ${vCount}. Gelişi</span>
+                            </div>
                             <div class="c-phone">📞 ${c.phone}</div>
                         </div>
                         <div class="c-date-badge">
-                            <div>İşlem: <strong>${formatDateTR(c.visitDate)}</strong></div>
+                            <div>Son İşlem: <strong>${formatDateTR(c.visitDate)}</strong></div>
                             <div style="font-size: 11px; color: ${days === 0 ? '#60a5fa' : (days >= 27 ? 'var(--warning)' : 'var(--text-muted)')};">
                                 ${days === 0 ? 'Bugün geldi' : days + ' gün önce'}
                             </div>
@@ -1022,6 +1213,7 @@
                             <span class="tag oxidant">Oksidan: ${c.oxidantVol} (${c.oxidantGram} gr)</span>
                         </div>
                         ${c.notes ? `<div style="font-size: 12px; color: var(--text-muted);">📝 Not: ${c.notes}</div>` : ''}
+                        ${historyDates.length > 1 ? `<div class="visit-history-line">📅 Geliş Geçmişi (${vCount} kez): ${formattedHistory}</div>` : ''}
                     </div>
 
                     <div class="c-footer">
